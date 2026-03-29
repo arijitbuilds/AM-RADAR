@@ -22,6 +22,7 @@ export function GoogleSearch({ query }: GoogleSearchProps) {
   useEffect(() => {
     if (containerRef.current) {
       containerRef.current.setAttribute('data-queryParameterName', 'q');
+      containerRef.current.setAttribute('data-linkTarget', '_self');
     }
   }, []);
 

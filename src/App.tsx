@@ -7,20 +7,23 @@ import { Categories } from './pages/Categories';
 import { History } from './pages/History';
 import { Saved } from './pages/Saved';
 import { Settings } from './pages/Settings';
+import { PreviewProvider } from './context/PreviewContext';
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="trending" element={<Trending />} />
-          <Route path="categories" element={<Categories />} />
-          <Route path="history" element={<History />} />
-          <Route path="saved" element={<Saved />} />
-          <Route path="settings" element={<Settings />} />
-        </Route>
-      </Routes>
+      <PreviewProvider>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="trending" element={<Trending />} />
+            <Route path="categories" element={<Categories />} />
+            <Route path="history" element={<History />} />
+            <Route path="saved" element={<Saved />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
+        </Routes>
+      </PreviewProvider>
     </BrowserRouter>
   );
 }
