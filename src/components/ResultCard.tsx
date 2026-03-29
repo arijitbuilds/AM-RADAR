@@ -1,9 +1,8 @@
 import React from 'react';
-import { ExternalLink, Bookmark, BookmarkCheck, Play } from 'lucide-react';
+import { ExternalLink, Bookmark, BookmarkCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { cn } from '../lib/utils';
 import { CuratedResult } from '../data/curatedResults';
-import { usePreview } from '../context/PreviewContext';
 
 interface ResultCardProps {
   key?: React.Key;
@@ -13,10 +12,6 @@ interface ResultCardProps {
 }
 
 export function ResultCard({ result, isSaved, onToggleSave }: ResultCardProps) {
-  const { openPreview } = usePreview();
-
-  const isVideo = result.url.includes('youtube.com') || result.url.includes('youtu.be');
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -55,12 +50,14 @@ export function ResultCard({ result, isSaved, onToggleSave }: ResultCardProps) {
             </span>
           ))}
         </div>
-        <button
-          onClick={() => openPreview(result.url, result.title)}
+        <a
+          href={result.url}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center gap-2 text-sm font-semibold text-saffron hover:text-saffron/80 transition-colors"
         >
-          {isVideo ? 'Watch Video' : 'View Resource'} {isVideo ? <Play size={14} /> : <ExternalLink size={14} />}
-        </button>
+          View Resource <ExternalLink size={14} />
+        </a>
       </div>
     </motion.div>
   );
