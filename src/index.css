@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-saffron: #FF9933;
+  --color-indian-green: #138808;
+  --color-navy: #000080;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-white;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-saffron/50 rounded-full hover:bg-saffron transition-colors;
+  }
+}
+
+/* Google Search Engine Customization */
+.gsc-control-cse {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.gsc-webResult.gsc-result {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 1rem !important;
+  padding: 1.5rem !important;
+  margin-bottom: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.gsc-webResult.gsc-result:hover {
+  border-color: #FF9933 !important;
+  box-shadow: 0 10px 15px -3px rgba(255, 153, 51, 0.1) !important;
+}
+
+.gs-title, .gs-title * {
+  color: #138808 !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  font-size: 1.125rem !important;
+}
+
+.gs-snippet {
+  color: #475569 !important;
+  line-height: 1.6 !important;
+  margin-top: 0.5rem !important;
+}
+
+.gsc-url-top, .gsc-url-bottom {
+  color: #FF9933 !important;
+  font-size: 0.875rem !important;
+}
+
+.gsc-cursor-box {
+  margin-top: 2rem !important;
+}
+
+.gsc-cursor-page {
+  background-color: #f8fafc !important;
+  color: #138808 !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  margin-right: 0.5rem !important;
+}
+
+.gsc-cursor-current-page {
+  background-color: #FF9933 !important;
+  color: white !important;
+}
+
+/* Hide Google Branding */
+.gcsc-branding {
+  display: none !important;
+}
+
+.gsc-adBlock {
+  display: none !important;
+}
